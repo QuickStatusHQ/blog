@@ -1,8 +1,22 @@
 ---
 title: "AI agent uptime monitoring from outside"
 description: "An agent fails when its model API, MCP servers, or sandbox provider fails. Which endpoints to check from outside, how to check an MCP server, and what to skip."
+section: Monitoring
+cover:
+  label: "Agents"
+  fanout:
+    center: "agent"
+    nodes:
+      - { text: "model API", state: ok }
+      - { text: "MCP", state: fail }
+      - { text: "sandbox", state: ok }
+next:
+  - slug: ai-api-uptime-monitoring
+    when: "I need the exact request for a model API"
+  - slug: add-the-check-with-the-endpoint
+    when: "I want my agent to add the checks"
 date: "2026-11-03"
-updated: "2026-11-18"
+updated: "2026-12-16"
 validated: "2026-11-12"
 # Target keyword: AI agent uptime monitoring (secondary: MCP server uptime check, monitor AI agent dependencies, sandbox API monitoring).
 # Inspired by the run-level sandbox monitoring angle in Northflank's "How to monitor and debug AI-agent sandboxes in production" (2026-09-14). This post covers the outside view only.
@@ -10,6 +24,8 @@ validated: "2026-11-12"
 # 2026-11-12: MCP server checks (initialize + tools/list), heartbeat checks, and slow alerts shipped (content/changelog.md 2026-11-12); console labels match the one-list Checks pages.
 # Structure follows docs/marketing/blog-post-structure.md: no product until "Setting it up in QuickStatus".
 ---
+
+To monitor an AI agent from outside, check each service a run depends on: the model API, every remote MCP server, the sandbox provider, your own API that starts runs, and the webhooks that receive results. Send each one a small real request on a schedule and check the answer. For an MCP server, that means an MCP request, not a GET.
 
 An agent run can fail in two different places. Inside the run, the agent loops, calls the wrong tool, or writes the wrong file. That is a job for traces, logs, and run-level metrics. Outside the run, something the agent depends on stops answering: the model API, an MCP server, the sandbox provider, or your own API that starts runs. Run-level tooling sees the second kind only as a run that timed out or a tool call that errored. By then a user has already watched the agent fail.
 
@@ -104,7 +120,7 @@ The list above works with any monitor that can send a POST with headers. In Quic
 
 **Alerts.** **Mark down after** sets how many failed checks in a row (1, 2, 3, or 5; default 3) make the check down. A single failure is stored and nothing is sent. **Request timeout** is 5, 10, 15, or 30 seconds. Email alerts are on every plan. Slack, Discord, PagerDuty, Pushover, and webhook alerts are Pro.
 
-**Regions.** Free checks from 1 region. Pro checks from up to five: San Francisco, Ashburn, Montreal, Frankfurt, and Singapore, and the check page filters results by region.
+**Regions.** Free checks from 1 region. Pro checks from any 5 of the 17 regions and Scale from all 17. The check page filters results by region.
 
 **Status page.** Link each check to its component on a [status page](/free-status-page/). Under **When the check is down**, choose **Create an incident automatically**, or **Ask me to review first** if you would rather approve the wording. See [Incidents](/docs/incidents/).
 

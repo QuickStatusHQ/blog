@@ -1,6 +1,17 @@
 ---
 title: "TTS latency monitoring: slow or down?"
 description: "Your text-to-speech API can be up and still too slow for a voice agent. How to watch TTS uptime and latency from outside, and what to alert on."
+section: Monitoring
+cover:
+  label: "TTS ms"
+  latency:
+    limit: 800
+    points: [310, 290, 340, 320, 300, 980, 1250, 360, 330, 300, 350, 320]
+next:
+  - slug: ai-api-uptime-monitoring
+    when: "I depend on other AI APIs too"
+  - slug: one-failed-check-is-noise
+    when: "Slow responses keep paging me"
 date: "2026-11-03"
 validated: "2026-11-03"
 # Target keyword: TTS latency monitoring (secondary: TTS API monitoring, text to speech API uptime).
@@ -8,10 +19,10 @@ validated: "2026-11-03"
 # Do not add time-to-first-audio measurement or percentiles in the UI unless the product ships them. Latency alerts shipped as Slow above (ms) (updated 2026-11-20).
 # build-blog.mjs does not emit FAQPage schema; the FAQ below is plain content.
 # Structure follows docs/marketing/blog-post-structure.md: no product until "Setting it up in QuickStatus" (restructured 2026-11-03).
-updated: "2026-11-20"
+updated: "2026-12-16"
 ---
 
-A text-to-speech API fails in two ways. The obvious one is **down**: requests time out or come back 5xx. The quieter one is **slow**: the API still answers 200, but the first audio arrives a second late and your voice agent sounds like it froze. Callers hang up either way.
+A text-to-speech API is **down** when requests time out or come back 5xx, and **slow** when it still answers 200 but the first audio arrives a second late and your voice agent sounds like it froze. Callers hang up either way. Watch both from outside: a cheap authenticated request often, a one-word synthesis request less often, and a slow alert kept separate from the down alert.
 
 The provider's status page tells you what the provider has confirmed. A check from outside tells you what your requests are getting right now.
 
@@ -67,7 +78,7 @@ From one region you know whether the API answers from there. From several, a fai
 
 ## Tell your users before they tell you
 
-If your product speaks, your customers notice a TTS outage quickly. Give voice its own component on your status page, for example "Voice responses", and open an incident on it when the canary is confirmed down. Then post one line:
+If your product speaks, your customers notice a TTS outage quickly. Give voice its own component on your [free status page](/free-status-page/), for example "Voice responses", and open an incident on it when the canary is confirmed down. Then post one line:
 
 > Voice replies are delayed because of an upstream provider issue. Text replies still work.
 
@@ -99,7 +110,7 @@ Both checks are QuickStatus [API checks](/docs/checks/). Here is how the setup a
 
 **The synthesis canary.** Method POST, a `Content-Type: application/json` header, and the short text in **HTTP body**. Expect 200 and add no body assertion. The key is stored with the check.
 
-**Regions.** The free plan runs each check from one region. Pro runs it from all five: San Francisco, Ashburn, Montreal, Frankfurt, and Singapore.
+**Regions.** The free plan runs each check from one region. Pro runs it from any 5 of the 17 regions, and Scale from all 17. [Checks](/docs/checks/#regions) lists them.
 
 **Failures in a row.** Under **When to alert**, **Mark down after** sets how many failed runs in a row count as down: 1, 2, 3, or 5. The default is 3.
 
@@ -109,4 +120,4 @@ Both checks are QuickStatus [API checks](/docs/checks/). Here is how the setup a
 
 **Status page.** Link the canary to the "Voice responses" component. Under **When the check is down**, pick **Create an incident automatically**. The default is **Don't create an incident**. If you want a person to approve the incident before it goes public, pick **Ask me to review first** instead.
 
-When your voice agent goes quiet, your users should hear why from you. The free plan includes 10 checks from one region, and Pro checks from all five. See [pricing](/pricing/).
+When your voice agent goes quiet, your users should hear why from you. The free plan includes 10 checks from one region, Pro checks from any 5 of 17 regions, and Scale from all 17. See [pricing](/pricing/).

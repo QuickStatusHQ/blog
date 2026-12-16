@@ -12,7 +12,7 @@ Every claim about QuickStatus checks was compared with the public docs, the cons
 ## Result
 
 - **Plans**: Free is 10 checks, every 5, 15, 30, or 60 minutes, from 1 region. Pro adds 1- and 2-minute intervals and 5 regions. Source: `content/docs/6-checks.md` (Test frequency, Regions) and `/pricing/`.
-- **Regions**: San Francisco, Ashburn, Montreal, Frankfurt, and Singapore. Source: `content/docs/6-checks.md`.
+- **Regions** (rechecked 2026-12-03): Free 1, Pro any 5, Scale all 17, in the order in `content/docs/6-checks.md`. The five-city sentence is stale.
 - **Public targets only**: saving rejects private, loopback, and non-http(s) targets; DNS rejects private, loopback, `.local`, and `localhost` names; TCP rejects private, loopback, and link-local targets. Source: `content/docs/6-checks.md`.
 - **API vs Website**: API checks treat the expected status as an exact match (default 200). Website checks treat any response below 500 as up. Source: Assertions hints in `content/docs/6-checks.md`.
 - **Assertions**: **Body contains** and **JSONPath equals** on API and Website checks. The text match is exact and case-sensitive. DNS expected record values; TCP **Response contains** and **Connect under ms**. Source: `content/docs/6-checks.md`.
@@ -23,8 +23,8 @@ Every claim about QuickStatus checks was compared with the public docs, the cons
 - **Alert destinations**: email on every plan; Slack, Discord, PagerDuty, Pushover, and webhook are Pro and attached per check. Source: `content/docs/6-checks.md` and `/pricing/`.
 - **Status page**: one check per component; **When the check is down** defaults to **Don't create an incident**. Source: `content/docs/6-checks.md` (Status page).
 - **MCP**: `create_check` and `update_check` accept `body_contains` and `verify_ssl`, but not JSONPath assertions, request headers, or HTTP auth ("Request headers, request body, and HTTP auth stay in the console"). Source: `data_pipeline/engine/api/mcp.py`.
-- **Duration**: the check page shows **Test duration (avg)**. HTTP checks have no latency threshold alert. Source: `content/docs/7-check-results.md`.
-- **No heartbeat checks**: the check kinds are API, Website, DNS, and TCP. Source: `content/docs/6-checks.md`.
+- **Slow responses** (rechecked 2026-12-03): **Slow above (ms)** marks a successful run **Slow**, not down. Source: `content/docs/6-checks.md`. The older "no latency threshold" line is stale.
+- **Heartbeat checks** (rechecked 2026-12-03): a heartbeat is a check kind. The job pings a URL; the check goes down when the ping is late. Source: `content/docs/6-checks.md`. The "API, Website, DNS, and TCP only" line is stale.
 - **Free tools**: the DNS propagation checker reads from 16 locations; the SSL certificate checker shows days remaining. Source: `public/tools/dns-checker/`, `public/tools/ssl-checker/index.html`.
 
 ## Not checked

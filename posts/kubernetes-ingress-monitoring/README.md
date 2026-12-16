@@ -1,8 +1,22 @@
 ---
 title: "Kubernetes ingress monitoring from outside"
 description: "Kubernetes probes never see your ingress, DNS, or load balancer. Check /readyz from outside the cluster, assert the body, and alert only on confirmed failures."
+section: Monitoring
+cover:
+  label: "/readyz"
+  chain:
+    steps:
+      - { text: "probe", state: ok }
+      - { text: "LB", state: ok }
+      - { text: "ingress", state: fail }
+      - { text: "pods", state: ok }
+next:
+  - slug: a-200-that-is-still-down
+    when: "/readyz says ok while the app is broken"
+  - slug: one-failed-check-is-noise
+    when: "Rollouts trigger alerts"
 date: "2026-11-03"
-updated: "2026-11-18"
+updated: "2026-12-16"
 validated: "2026-11-12"
 # Target keyword: kubernetes ingress monitoring (secondary: external kubernetes uptime monitoring, monitor kubernetes endpoints from outside).
 # Facts checked against content/docs/6-checks.md, 7-check-results.md, app/src/CheckForm.tsx, data_pipeline/engine/api/mcp.py and /pricing/ on 2026-11-03. See validation/kubernetes-ingress-monitoring.md.
@@ -11,6 +25,8 @@ validated: "2026-11-12"
 # 2026-11-18: "What an outside check does not cover" now names heartbeat checks (links /kubernetes-cronjob-monitoring/) and the 7/14/30-day certificate warning (issue #230).
 # Structure follows docs/marketing/blog-post-structure.md: no product until "Setting it up in QuickStatus".
 ---
+
+Monitor a Kubernetes ingress with one check per public host, run from outside the cluster against a readiness URL that goes through the ingress, such as `/readyz`. Check a field in the body, keep certificate verification on, and alert after 2 or 3 failures in a row.
 
 Your pods are Ready. That does not mean anyone can reach them.
 
@@ -34,7 +50,7 @@ More probes won't catch these. What catches them is one check per public host, r
 
 **The certificate.** Make the check fail on an invalid certificate. A wrong secret or the controller's self-signed fallback then shows up as a failure, not a green check behind a browser warning.
 
-**The public DNS record.** If external-dns manages the record, or you move between load balancers, check that the name still resolves to what you expect. A record can resolve while the site behind it fails, and the reverse; see [DNS works, the site does not](/blog/dns-works-the-site-does-not/). For a one-off look at how a change has spread, the free [DNS propagation checker](/tools/dns-checker/) reads a record from 16 locations.
+**The public DNS record.** If external-dns manages the record, or you move between load balancers, check that the name still resolves to what you expect. A record can resolve while the site behind it fails, and the reverse. For a one-off look at how a change has spread, the free [DNS propagation checker](/tools/dns-checker/) reads a record from 16 locations.
 
 **Ports you expose without HTTP.** A `LoadBalancer` Service for Postgres, Redis, or MQTT can be checked with a TCP connect.
 
@@ -91,7 +107,7 @@ Click **Add check**, pick **TCP port**, and enter the load balancer's public hos
 
 **Mark down after** is the number of failures in a row before the check is down (1, 2, 3, or 5; default 3), and **Mark up again after** is the number of passes to come back up (1, 2, or 3). A single failure is stored and nothing is sent. If a check goes down again soon after it recovers, you get one message that it is flapping, and further down and up alerts pause until it settles. **Request timeout** is 5, 10, 15, or 30 seconds.
 
-On Free, checks run every 5, 15, 30, or 60 minutes from 1 region, with email alerts. Pro adds 1- and 2-minute intervals, up to 5 regions (San Francisco, Ashburn, Montreal, Frankfurt, and Singapore), and Slack, Discord, PagerDuty, Pushover, and webhook alerts.
+On Free, checks run every 5, 15, 30, or 60 minutes from 1 region, with email alerts. Pro adds 1- and 2-minute intervals, any 5 of the 17 regions, and Slack, Discord, PagerDuty, Pushover, and webhook alerts.
 
 ### Status page and incidents
 

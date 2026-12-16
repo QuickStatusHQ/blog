@@ -2,8 +2,22 @@
 title: A 200 that is still down
 seo_title: "Health check returns 200 but site is down"
 description: "A health check can return 200 while the database is down or a CDN answers for a dead origin. Read the body, read the cache headers, and make /ready honest."
+section: Troubleshooting
+cover:
+  label: "200"
+  fanout:
+    center: "200 OK"
+    nodes:
+      - { text: "app", state: ok }
+      - { text: "DB", state: fail }
+      - { text: "CDN", state: ok }
+next:
+  - slug: when-403-means-up
+    when: "Which status codes count as down"
+  - slug: only-some-pages-return-502
+    when: "Only one path fails"
 date: "2026-11-10"
-updated: "2026-11-18"
+updated: "2026-12-16"
 validated: "2026-11-10"
 # Target keyword: health check returns 200 but service is down (secondary: health check body assertion, cached 200 origin down, liveness vs readiness endpoint).
 # Merges the held drafts "A 200 that is still down" and "The cache answered" (2026-10-20). /blog/the-cache-answered/ was never published.
@@ -11,7 +25,7 @@ validated: "2026-11-10"
 # Structure follows docs/marketing/blog-post-structure.md: no product until "Setting it up in QuickStatus".
 ---
 
-HTTP 200 means the handler returned a success code. It does not mean login works, the database answered, or the JSON says ok.
+HTTP 200 means the handler returned a success code. It does not mean login works, the database answered, or the JSON says ok. Point the check at a readiness URL that queries the database, check a field in the body, and make sure no cache answers it.
 
 A monitor that only reads the status line stays green in three cases where users are already failing:
 
@@ -143,6 +157,6 @@ If you add checks from Claude Code, Cursor, or Codex over [MCP](/docs/mcp/), `cr
 
 ### What QuickStatus does not check
 
-Assertions read the status code and the body. There is no assertion on response headers, so a check cannot fail on `Age` or `cf-cache-status`. Point it at a URL that sends `no-store` instead. There is also no alert on slow responses: each run's duration is stored and averaged on the check page, and alerts fire on failures and timeouts.
+Assertions read the status code and the body. There is no assertion on response headers, so a check cannot fail on `Age` or `cf-cache-status`. Point it at a URL that sends `no-store` instead. Slow responses are a separate alert. Set **Slow above (ms)** and measure **Total time** or **Time to first byte**. A run that works but is slower marks the check **Slow**, not down, and uptime is unchanged. Each run's duration is still stored and averaged on the check page. See [Slow responses](/docs/checks/#slow-responses).
 
-When the health URL says ok and the app is down, the people who notice first are your users. Start with the free plan: 10 checks, a status page, and email alerts, no card. See [pricing](/pricing/).
+When the health URL says ok and the app is down, the people who notice first are your users. Start with the free plan: 10 checks, a [free status page](/free-status-page/), and email alerts, no card. See [pricing](/pricing/).

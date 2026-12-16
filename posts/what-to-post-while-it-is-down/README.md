@@ -2,13 +2,28 @@
 title: What to post while it is down
 seo_title: "Status page incident update templates"
 description: "Incident update templates for investigating, identified, monitoring, and resolved, plus a maintenance notice. What each update must say, and how often to post."
+section: Incidents
+cover:
+  label: "Update"
+  chain:
+    steps:
+      - { text: "Identified", state: plain }
+      - { text: "Monitoring", state: plain }
+      - { text: "Resolved", state: ok }
+next:
+  - slug: one-failed-check-is-noise
+    when: "I want fewer false alarms first"
+  - slug: a-200-that-is-still-down
+    when: "The check stayed green during the outage"
 date: "2026-11-10"
-updated: "2026-11-18"
+updated: "2026-12-16"
 validated: "2026-11-10"
 # Target keyword: incident communication templates (secondary: status page incident update examples, outage update template, maintenance notification template).
 # Facts checked against content/docs/4-incidents.md, 5-subscribe.md, 13-maintenance.md, app/src/pages/Incidents.tsx (impact labels) and supabase/functions/monitor (subscriber mail on create, update, resolve) on 2026-11-10. See validation/what-to-post-while-it-is-down.md.
 # Structure follows docs/marketing/blog-post-structure.md: no product until "Setting it up in QuickStatus".
 ---
+
+Post an update as soon as customers are affected, before you know the cause. Each update says what is broken, who is affected and what still works, what to do meanwhile, and when the next update is. Post every 30 minutes while you investigate, even when nothing has changed.
 
 Customers forgive an outage they can follow. They do not forgive silence, and they do not forgive a planned deploy that looks like an accident.
 

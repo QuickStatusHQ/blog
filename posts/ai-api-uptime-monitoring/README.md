@@ -1,10 +1,31 @@
 ---
 title: "AI API uptime monitoring: what to probe and when to alert"
-seo_title: "AI API uptime monitoring: probe OpenAI, Claude, and Gemini"
-description: "How to monitor OpenAI, Anthropic, Gemini, and other AI APIs from outside: the request to send, the status codes that matter, latency limits, and what probes cost."
+seo_title: "AI API uptime monitoring: what to probe"
+description: "How to monitor OpenAI, Anthropic, Gemini, and other AI APIs from outside: the request to send, the status codes that matter, latency limits, and probe costs."
+section: Monitoring
+cover:
+  label: "AI API"
+  fanout:
+    center: "probe"
+    nodes:
+      - { text: "200", state: ok }
+      - { text: "429", state: fail }
+      - { text: "529", state: fail }
+next:
+  - slug: tts-api-latency-monitoring
+    when: "My voice agent’s TTS is slow"
+  - slug: ai-agent-uptime-monitoring
+    when: "I monitor a whole agent, not one API"
 date: "2026-11-20"
 validated: "2026-11-20"
+updated: "2026-12-16"
+# Target keyword: ai uptime monitoring api (secondary: LLM API uptime monitoring, monitor OpenAI API uptime, check if Claude API is down, AI API latency alerts).
+# Competes with getmaxim.ai/articles/ai-outage-monitoring-tools/ (2026-10-13), a gateway-first tools list with no probe requests, status-code handling, latency limits, or probe cost math. This post covers those.
+# Request shapes match data_pipeline/engine/domain/rankings_probes.py (the /uptime-rankings/ probes). Facts checked 2026-11-20; see validation/ai-api-uptime-monitoring.md.
+# Structure follows docs/marketing/blog-post-structure.md: no product until "Setting it up in QuickStatus.dev".
 ---
+
+Probe an AI API with the smallest real request your app makes, sent to the model you ship with a key kept for monitoring, and add a cheap authenticated read such as `GET /v1/models` that can run more often. Alert after 2 or 3 failed runs in a row from at least two regions, per provider and per model, and give slow its own limit. Use the provider's status page to explain an alert, not to raise one.
 
 An AI API can fail in more ways than a web page. It can return 500s. It can return 529 or 503 because the provider is overloaded. It can return 429 for your key while everyone else is fine. It can answer 200 in 40 seconds instead of 2. One model can fail while the others work, and one region can fail while the others answer.
 
@@ -311,7 +332,7 @@ Everything above works with any monitor that can send a POST with secret headers
 
 **When to alert.** Under **When to alert**, set **Mark down after** to 2 or 3 and **Request timeout** to 15 or 30 seconds. Under **Slow responses**, set **Slow above (ms)** and measure on **Total time** or **Time to first byte**. A slow run marks the check **Slow**, not down, sends an alert, and leaves uptime alone.
 
-**Regions and intervals.** Free checks every 5 minutes from 1 region. Pro checks every 60 seconds from up to five regions: San Francisco, Ashburn, Montreal, Frankfurt, and Singapore. Scale checks every 30 seconds. Every run stores its duration and region, so the check page shows whether a slowdown is everywhere or in one place.
+**Regions and intervals.** Free checks every 5 minutes from 1 region. Pro checks every 60 seconds from any 5 of the 17 regions. Scale checks every 30 seconds from all 17. Every run stores its duration and region, so the check page shows whether a slowdown is everywhere or in one place.
 
 **What failed.** When a run fails, the check's results show what the provider answered, such as `authentication_error` or an overloaded message, with header values replaced by [redacted]. Alerts carry the status code. Email and Telegram alerts are on every plan. Slack, Discord, PagerDuty, Pushover, and webhook alerts are Pro.
 
@@ -321,4 +342,4 @@ Everything above works with any monitor that can send a POST with secret headers
 
 **Limits.** Checks only reach public URLs, so a model server inside your VPC needs a public health route. A check measures one request: it does not follow a stream to the end, score answers, or fail traffic over to another provider. Auth headers and request bodies are set in the console. The [uptime monitoring MCP server](/mcp-uptime-monitoring/) can create, run, and link these checks from Claude Code, Cursor, or Codex, but it leaves secrets in the console.
 
-When the model API your product depends on fails, your users should hear it from you before they open a ticket. Start free with 10 checks and a status page, no card. See [pricing](/pricing/).
+When the model API your product depends on fails, your users should hear it from you before they open a ticket. Start free with 10 checks and a [free status page](/free-status-page/), no card. See [pricing](/pricing/).

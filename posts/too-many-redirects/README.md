@@ -1,9 +1,23 @@
 ---
 title: Too many redirects
 description: "Print the redirect chain and stop when a URL repeats. One hop from HTTP to HTTPS is normal. A loop never returns a status code."
+section: Troubleshooting
+cover:
+  label: "301 ↻"
+  chain:
+    loop: true
+    steps:
+      - { text: "/", state: ok }
+      - { text: "/login", state: ok }
+      - { text: "/", state: fail }
+next:
+  - slug: a-200-that-is-still-down
+    when: "The chain ends on 200, the page is still broken"
+  - slug: only-some-pages-return-502
+    when: "One path returns 502"
 date: "2026-10-20"
 validated: "2026-10-20"
-updated: "2026-11-18"
+updated: "2026-12-16"
 ---
 
 The browser says the page redirected you too many times. Two rules are sending the visitor back and forth. Print the chain, and stop at the first URL that appears twice.
@@ -39,7 +53,7 @@ The repeated pair is almost always one of these:
 
 Change one side so both rules name the same next URL. After the edit, run step 1 again. The chain should end, and the URL that used to repeat should appear once.
 
-A certificate warning is a different failure. Walk the port and the certificate in [DNS works, the site does not](/blog/dns-works-the-site-does-not/) when `curl` stops before any `Location` header.
+A certificate warning is a different failure. Check the port and the certificate with the [open port checker](/tools/port-checker/) and the [SSL certificate checker](/tools/ssl-checker/) when `curl` stops before any `Location` header.
 
 ## 3. Point the check at the page you meant
 
@@ -52,3 +66,5 @@ Leave follow redirects on when you care about the page customers land on. Set th
 Turn follow redirects off when you care about the hop itself. A Website check then treats a 301 as up, because the default is any status below 500. An API check expects 200 unless you list 301. Both behaviors are in [Add a check](/docs/checks/).
 
 Leave the confirmation period at three failures. One loop is stored. It does not open an incident.
+
+If customers should see it too, link the check to a component on a [free status page](/free-status-page/). A confirmed failure can then open an incident there while you fix the two rules.

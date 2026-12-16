@@ -1,18 +1,29 @@
 ---
 title: Add the check when you add the endpoint
 description: "The health check usually gets added after the first outage. Ask your coding agent to add it in the same session it writes the endpoint, over MCP."
+section: Monitoring
+cover:
+  label: "MCP"
+  chain:
+    steps:
+      - { text: "endpoint", state: ok }
+      - { text: "agent", state: ok }
+      - { text: "check", state: ok }
+next:
+  - slug: ai-agent-uptime-monitoring
+    when: "My agent depends on MCP servers"
+  - slug: a-200-that-is-still-down
+    when: "I need a health URL worth checking"
 date: "2026-11-03"
 validated: "2026-11-03"
 # Target: uptime monitoring Claude Code / Cursor / Codex. Leaves "uptime monitoring MCP server" to /mcp-uptime-monitoring/, linked below.
 # Facts from content/docs/14-mcp.md, data_pipeline/engine/api/mcp.py (server instructions, tool descriptions), 6-checks.md, /pricing/ on 2026-11-03.
-updated: "2026-11-18"
+updated: "2026-12-16"
 ---
 
-A new endpoint ships. The health check for it gets added later, usually the week after it went down and nobody noticed.
+Ask the coding agent that wrote the endpoint to add its uptime check in the same session. With an uptime monitoring MCP server connected, Cursor, Claude Code, or Codex can create the check and link it to a status page component before the session ends. Otherwise the check usually gets added the week after the endpoint went down and nobody noticed.
 
 Adding the check is not the hard part. You open a dashboard, copy a URL, fill in a form, and link it to the status page. It just happens in a different place, at a different time, from writing the code. So it waits.
-
-If you write the endpoint with Cursor, Claude Code, or Codex, the agent that wrote it can add the check before the session ends.
 
 ## What the ask looks like
 
@@ -72,4 +83,4 @@ Maintenance works the same way. Over MCP, a maintenance window does not email su
 
 ---
 
-API requests are unlimited and never billed on any plan. The free plan includes 10 checks and a status page. See [pricing](/pricing/).
+API requests are unlimited and never billed on any plan. The free plan includes 10 checks and a [free status page](/free-status-page/). See [pricing](/pricing/).

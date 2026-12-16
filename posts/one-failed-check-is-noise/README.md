@@ -2,14 +2,26 @@
 title: One failed check is noise
 seo_title: "False alerts: one failed check is noise"
 description: "A single timeout is not an outage. Require failures in a row, set the timeout above your slowest normal response, and read regions before you page anyone."
+section: Alerting
+cover:
+  label: "1 fail"
+  bars:
+    pattern: "uuuuuduuuuuuuuuuuuuuddduuuuuuu"
+next:
+  - slug: why-we-ping-from-different-regions
+    when: "One region fails and the others pass"
+  - slug: what-to-post-while-it-is-down
+    when: "It is a real outage. What do I tell users?"
 date: "2026-11-10"
-updated: "2026-11-18"
+updated: "2026-12-16"
 validated: "2026-11-10"
 # Target keyword: uptime monitoring false positives (secondary: false downtime alerts, alert fatigue uptime, how many failures before alert).
 # Absorbs the held draft "One city fails" (2026-10-20); its reading rules live in post 1 and in section 4 here.
-# Facts checked against content/docs/6-checks.md, 4-incidents.md, repositories/outages.py (one counter per check across regions) and live curl timings on 2026-11-10. See validation/one-failed-check-is-noise.md.
+# Facts checked against content/docs/6-checks.md, 4-incidents.md, repositories/outages.py (one counter per check, counted per run since 2026-12-02) and live curl timings on 2026-11-10. See validation/one-failed-check-is-noise.md.
 # Structure follows docs/marketing/blog-post-structure.md: no product until "Setting it up in QuickStatus".
 ---
+
+Alert after 2 or 3 failed checks in a row, not after one. Set the request timeout at several times your slowest normal response, and check from more than one region so one bad route does not look like an outage.
 
 A probe fails once. The next one passes. If that single failure paged someone, the monitor just taught the team to ignore it.
 
@@ -123,9 +135,9 @@ On Free, checks run every 5, 15, 30, or 60 minutes. Pro adds 1- and 2-minute int
 
 ### How regions count
 
-Free checks run from 1 region. Pro runs from up to 5: San Francisco, Ashburn, Montreal, Frankfurt, and Singapore.
+Free checks run from one region. On Pro, choose up to five of the [17 probe regions](/docs/checks/#regions) for each check.
 
-The confirmation count is one count per check, across all its regions. A pass from any region resets it. So when every region fails, the count fills quickly and the check goes down. When one region keeps failing and the others pass, the check stays up. Filter the samples by region on the check page to see the one that fails.
+The confirmation count is one count per check, and it counts runs, not regions. A run fails when none of its regions pass, and a pass from any region resets the count. So when every region fails, three failed runs take the check down, the same as with one region. When one region keeps failing and the others pass, the check stays up. Filter the samples by region on the check page to see the one that fails.
 
 ### Alerts and flapping
 
@@ -137,6 +149,6 @@ Link the check to a component and set **When the check is down** to **Create an 
 
 ### What QuickStatus does not do
 
-There is no setting to require failures from 2 of 3 regions, and no alert for a single region on its own. There is also no alert on slow responses: durations are stored and averaged on the check page, and alerts fire on failures and timeouts.
+There is no setting to require failures from 2 of 3 regions, and no alert for a single region on its own. Slow responses are a separate alert: set **Slow above (ms)** and **Measured on** (**Total time** or **Time to first byte**) on an HTTP or MCP check. A run that works but is slower marks the check **Slow**, not down. You get an alert, and a linked component shows Degraded performance. See [Slow responses](/docs/checks/#slow-responses).
 
 When a real outage gets through the noise filter, tell customers before they ask. Set up a [free status page](/free-status-page/), or see [pricing](/pricing/) for 1-minute checks from 5 regions.

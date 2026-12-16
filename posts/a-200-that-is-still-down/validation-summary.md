@@ -13,7 +13,7 @@ The commands in sections 1–3 were run against QuickStatus's own site and API. 
 
 ## 1. Liveness and readiness
 
-`data_pipeline/engine/api/main.py` defines `/health` as `return {"ok": True}` with no dependency, and `/ready` as a `select 1` against the database (plus a Redis ping when Redis is in use) before `{"ok": True}`. The post shows both handlers without the Redis branch.
+`data_pipeline/engine/api/main.py` defines `/health` as `return {"ok": True}` with no dependency, and `/ready` as a `select 1` against the database (plus a Redis ping when Redis is in use) before `{"ok": True}`, and returns 503 when that fails. It caches the answer for 10 seconds per instance so public callers cannot drive a query each (#187). The post shows both handlers without the Redis branch or the cache.
 
 ```
 curl -s -D - --max-time 20 https://api.quickstatus.dev/health
@@ -60,5 +60,5 @@ The meanings of `cf-cache-status` values (`HIT`, `STALE`, `DYNAMIC`), Always Onl
 - **No header assertions**: the assertion kinds above are the full list.
 - **Confirmation period**: 1, 2, 3, or 5, default 3 (`CONFIRMATIONS` in `app/src/CheckForm.tsx`).
 - **MCP**: `create_check` accepts `body_contains`; JSONPath assertions stay in the console. Source: `data_pipeline/engine/api/mcp.py`, as in the Kubernetes post's report.
-- **No latency alerts**: alerts fire on failures and timeouts; duration is stored and averaged. Source: `content/docs/7-check-results.md`.
+- **Slow responses** (rechecked 2026-12-03): **Slow above (ms)** on **Total time** or **Time to first byte** marks the check **Slow**, not down. Duration is still stored and averaged. Source: `content/docs/6-checks.md` (Slow responses). The 2026-11-10 note that there was no latency alert is stale.
 - **Free plan**: 10 checks, a status page, email alerts. Source: `content/docs/6-checks.md` and `/pricing/`.

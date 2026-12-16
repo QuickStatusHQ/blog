@@ -1,12 +1,26 @@
 ---
 title: Only some pages return 502
 description: "Homepage is 200 but one path returns 502? Curl both and read the status lines: the proxy answered, and that path's upstream did not."
+section: Troubleshooting
+cover:
+  label: "502"
+  fanout:
+    center: "proxy"
+    nodes:
+      - { text: "/", state: ok }
+      - { text: "/api", state: ok }
+      - { text: "/checkout", state: fail }
+next:
+  - slug: a-200-that-is-still-down
+    when: "The health check is green, users see errors"
+  - slug: too-many-redirects
+    when: "The browser says too many redirects"
 date: "2026-10-20"
 validated: "2026-10-20"
-updated: "2026-11-18"
+updated: "2026-12-16"
 ---
 
-The homepage loads. Checkout, or one API route, shows 502 Bad Gateway. The name resolved, the port opened, and the certificate was accepted. Compare two URLs before you restart anything.
+When the homepage loads and one path returns 502 Bad Gateway, the proxy in front of the site is working and the backend for that path is not. Curl both URLs to confirm it, then look at the app process, timeout, or route rule behind the failing path. Restarting the proxy or changing DNS will not fix it.
 
 ## 1. Curl the URL that works and the URL that fails
 
@@ -21,7 +35,7 @@ The first command is the page that still loads. The second is the one that fails
 
 Read both status lines before you open a process manager or change DNS.
 
-- **Either command exits before a status line.** Connection refused, timeout, or a certificate error means the problem is below HTTP for that request. Walk the name, the port, and the certificate in [DNS works, the site does not](/blog/dns-works-the-site-does-not/).
+- **Either command exits before a status line.** Connection refused, timeout, or a certificate error means the problem is below HTTP for that request. Check the name, the port, and the certificate with the [DNS propagation checker](/tools/dns-checker/), the [open port checker](/tools/port-checker/), and the [SSL certificate checker](/tools/ssl-checker/).
 - **Both status lines are 502.** Every path you tried failed the same way from here. That is a whole-host failure from this client, not “one path only.” Use the same DNS post.
 - **The homepage is 200 and the other URL is 502.** DNS, the port, and TLS worked for this host. The proxy in front answered on both requests. Only the backend for that path failed. Section 2 is where you stop.
 - **The other URL is 404.** The server answered and said the path is missing. That is not a bad gateway. A missing page can still count as up on a Website check; see [When 403 means up](/blog/when-403-means-up/).
