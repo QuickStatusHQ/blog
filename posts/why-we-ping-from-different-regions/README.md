@@ -15,6 +15,8 @@ next:
     when: "One region fails and the rest pass"
   - slug: a-200-that-is-still-down
     when: "Every region says 200, users see errors"
+  - slug: vercel-singapore-outage
+    when: "A real one-region outage, step by step"
 date: "2026-08-28"
 validated: "2026-10-20"
 # Structure follows docs/marketing/blog-post-structure.md: no product until "How the QuickStatus checker does it" (restructured 2026-11-03).
