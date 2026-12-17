@@ -65,7 +65,7 @@ Send a real MCP request instead:
 
 A server that is working replies with its capabilities and protocol version. Match on text rather than a JSON path: some servers reply as a `text/event-stream` instead of plain JSON, and a text match works on both.
 
-This proves the server is up and answering MCP. It does not prove every tool works. Listing tools needs a session from the `initialize` reply, and a single HTTP request cannot carry that over. If one tool matters most, give it a plain HTTP health route of its own and check that too.
+This proves the server is up and answering MCP. It does not prove every tool works. Listing tools needs a session from the `initialize` reply, and a single HTTP request cannot carry that over. To do it by hand, [test the server with curl](/blog/how-to-test-an-mcp-server/). If one tool matters most, give it a plain HTTP health route of its own and check that too.
 
 ## The sandbox provider
 
