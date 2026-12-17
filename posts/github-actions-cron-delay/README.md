@@ -107,7 +107,7 @@ curl -fsS -X POST \
   -d '{"ref":"main"}'
 ```
 
-Make it executable and call it from that server's crontab. Keep the `curl` in the script, because a crontab entry has to fit on one line.
+Make it executable and call it from that server's crontab. Keep the `curl` in the script, because a crontab entry has to fit on one line. If it does not run, [start with cron's log](/blog/cron-job-not-running/).
 
 ```
 17 3 * * * /opt/app/start-nightly.sh
