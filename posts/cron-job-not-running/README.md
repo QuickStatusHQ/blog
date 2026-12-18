@@ -13,8 +13,10 @@ cover:
 next:
   - slug: github-actions-cron-delay
     when: "The schedule is on GitHub Actions"
-  - slug: a-200-that-is-still-down
-    when: "Everything says OK, users see errors"
+  - slug: php-cron-job
+    when: "The job is a PHP script"
+  - slug: cron-job-every-5-minutes
+    when: "You are not sure the schedule is right"
 date: "2026-12-17"
 validated: "2026-12-17"
 # Target keyword: cron job not running (secondary: crontab not working, cron job is not running).

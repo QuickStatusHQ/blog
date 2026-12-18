@@ -13,6 +13,8 @@ cover:
 next:
   - slug: one-failed-check-is-noise
     when: "I want fewer false alarms first"
+  - slug: website-down-message-to-customers
+    when: "You need the email, banner, or social post"
   - slug: a-200-that-is-still-down
     when: "The check stayed green during the outage"
 date: "2026-11-10"
