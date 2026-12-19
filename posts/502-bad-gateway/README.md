@@ -15,8 +15,8 @@ next:
     when: "The log says timed out"
   - slug: only-some-pages-return-502
     when: "Only one path returns 502"
-  - slug: a-200-that-is-still-down
-    when: "The status is fine, the page is broken"
+  - slug: 503-service-unavailable
+    when: "It says 503, not 502"
 date: "2026-12-18"
 validated: "2026-12-18"
 # Target keyword: 502 bad gateway errors (secondary: 502 bad gateway nginx, 502 bad gateway how to fix, what does bad gateway mean, 502 bad gateway problem).

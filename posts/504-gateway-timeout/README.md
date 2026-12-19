@@ -13,8 +13,8 @@ next:
     when: "It is a 502, not a 504"
   - slug: one-failed-check-is-noise
     when: "It happens once, then works"
-  - slug: tts-api-latency-monitoring
-    when: "The API is slow, not down"
+  - slug: 503-service-unavailable
+    when: "It is a 503, not a 504"
 date: "2026-12-18"
 validated: "2026-12-18"
 # Target keyword: 504 gateway timeout meaning (secondary: 504 bad gateway, upstream request timeout).
