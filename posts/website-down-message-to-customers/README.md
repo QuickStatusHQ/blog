@@ -11,8 +11,8 @@ cover:
       - { text: "message", state: plain }
       - { text: "fixed", state: ok }
 next:
-  - slug: what-to-post-while-it-is-down
-    when: "You need the status page updates"
+  - slug: why-we-ping-from-different-regions
+    when: "Only some regions are affected"
   - slug: one-failed-check-is-noise
     when: "You are not sure it is really down"
 date: "2026-12-18"
@@ -38,7 +38,7 @@ Post this within the first few minutes, before you know the cause:
 
 > **Investigating:** [Checkout] is failing for some customers. We are looking into it and will post the next update by [14:30 UTC].
 
-The time of the next update matters more than the cause. People stop refreshing when they know when to come back. [What to post while it is down](/blog/what-to-post-while-it-is-down/) has the updates that follow, from identified to resolved.
+The time of the next update matters more than the cause. People stop refreshing when they know when to come back. After this, post again when you find the cause, when a fix is in and you are watching it, and when it is over, using the all-clear below.
 
 ## 3. Social post
 

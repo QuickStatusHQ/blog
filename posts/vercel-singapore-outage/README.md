@@ -14,7 +14,7 @@ next:
     when: "One region fails and the others pass"
   - slug: one-failed-check-is-noise
     when: "I only want alerts for real outages"
-  - slug: what-to-post-while-it-is-down
+  - slug: website-down-message-to-customers
     when: "What do I tell users while it is down?"
 date: "2026-12-16"
 # Facts from https://www.vercel-status.com/incidents/wgsf23nz6xl1, read 2026-12-16. Update this post if Vercel publishes a postmortem.
@@ -64,7 +64,7 @@ Say which visitors are affected and what still works. Name the region in your us
 
 > Some visitors in Southeast Asia are seeing slow or failed pages because of a problem at our hosting provider's Singapore region. Other regions are working normally. Next update by 11:00 UTC.
 
-[What to post while it is down](/blog/what-to-post-while-it-is-down/) has a template for each stage, from Investigating to Resolved. A [free status page](/free-status-page/) gives you one place to post them.
+[Website down message to customers](/blog/website-down-message-to-customers/) has a template for each place you post, from the first status update to the all-clear. A [free status page](/free-status-page/) gives you one place to post them.
 
 ## Setting it up in QuickStatus.dev
 

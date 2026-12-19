@@ -10,7 +10,7 @@ cover:
 next:
   - slug: why-we-ping-from-different-regions
     when: "One region fails and the others pass"
-  - slug: what-to-post-while-it-is-down
+  - slug: website-down-message-to-customers
     when: "It is a real outage. What do I tell users?"
   - slug: github-actions-cron-delay
     when: "My scheduled job keeps alerting as late"
