@@ -123,7 +123,7 @@ npx @modelcontextprotocol/inspector
 
 ## Setting it up in QuickStatus.dev
 
-The free [MCP server checker](/tools/mcp-checker/) runs steps 1 to 3 from the browser and shows the step that failed. It never calls a tool.
+The free [MCP server tester](/tools/mcp-checker/) runs steps 1 to 3 from the browser and shows the step that failed. It never calls a tool.
 
 To keep watching, click **Add check**, then **MCP server**, and paste the URL. List the tools your agents need under **Expected tools**, so the check fails when one disappears. Add a token under **Authorization** if the server needs one.
 
