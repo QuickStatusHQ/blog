@@ -11,8 +11,8 @@ cover:
 next:
   - slug: 502-bad-gateway
     when: "It is a 502, not a 504"
-  - slug: one-failed-check-is-noise
-    when: "It happens once, then works"
+  - slug: connection-refused
+    when: "It fails at once, with no wait"
   - slug: 503-service-unavailable
     when: "It is a 503, not a 504"
 date: "2026-12-18"

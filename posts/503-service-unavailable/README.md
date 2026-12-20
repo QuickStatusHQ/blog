@@ -15,8 +15,8 @@ next:
     when: "nginx says 502 for the same dead app"
   - slug: website-down-message-to-customers
     when: "Customers are seeing the error now"
-  - slug: one-failed-check-is-noise
-    when: "It happened once, then worked"
+  - slug: connection-refused
+    when: "The body says Connection refused"
 date: "2026-12-19"
 validated: "2026-12-19"
 # Target keyword: 503 service temporarily unavailable (secondary: 503 service unavailable, service is unavailable 503, what does 503 service unavailable mean, 503 service temporarily unavailable nginx).
