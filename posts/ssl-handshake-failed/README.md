@@ -16,8 +16,8 @@ next:
     when: "HTTPS loads, then redirects in a loop"
   - slug: why-we-ping-from-different-regions
     when: "It fails only from some places"
-  - slug: 502-bad-gateway
-    when: "The proxy returns 502 instead"
+  - slug: site-cant-provide-a-secure-connection
+    when: "Chrome says it can't provide a secure connection"
 date: "2026-12-18"
 validated: "2026-12-18"
 # Target keyword: ssl handshake failed (secondary: ssl handshake failed meaning, ssl certificate expired, tls certificate expired, ssl connection could not be established).

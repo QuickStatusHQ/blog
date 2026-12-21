@@ -13,8 +13,8 @@ cover:
 next:
   - slug: 502-bad-gateway
     when: "nginx says 502 instead"
-  - slug: 503-service-unavailable
-    when: "Envoy says 503 instead"
+  - slug: site-cant-provide-a-secure-connection
+    when: "It connects, then Chrome says not secure"
   - slug: ssl-handshake-failed
     when: "It connects, then TLS fails"
 date: "2026-12-20"
