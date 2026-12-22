@@ -12,8 +12,8 @@ cover:
       - { text: "handshake", state: fail }
       - { text: "HTTP", state: skip }
 next:
-  - slug: too-many-redirects
-    when: "HTTPS loads, then redirects in a loop"
+  - slug: curl-ignore-certificate
+    when: "I want curl to skip the certificate"
   - slug: why-we-ping-from-different-regions
     when: "It fails only from some places"
   - slug: site-cant-provide-a-secure-connection
