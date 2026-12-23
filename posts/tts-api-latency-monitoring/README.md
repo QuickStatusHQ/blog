@@ -12,6 +12,8 @@ next:
     when: "I depend on other AI APIs too"
   - slug: one-failed-check-is-noise
     when: "Slow responses keep paging me"
+  - slug: time-to-first-token
+    when: "The LLM behind the voice is the slow part"
 date: "2026-11-03"
 validated: "2026-11-03"
 # Target keyword: TTS latency monitoring (secondary: TTS API monitoring, text to speech API uptime).

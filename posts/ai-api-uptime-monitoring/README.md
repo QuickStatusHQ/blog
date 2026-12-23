@@ -16,6 +16,8 @@ next:
     when: "My voice agent’s TTS is slow"
   - slug: ai-agent-uptime-monitoring
     when: "I monitor a whole agent, not one API"
+  - slug: time-to-first-token
+    when: "It answers, but the first token is slow"
 date: "2026-11-20"
 validated: "2026-11-20"
 updated: "2026-12-16"
@@ -272,7 +274,7 @@ A model that answers in 40 seconds is down for a chat UI and fine for a nightly 
 3. Set the timeout well above the slow limit, usually 15 or 30 seconds for a model call, so a slow answer reads as slow, not as down.
 4. Alert on slow separately from down. Slow usually means degraded capacity, and it often comes before a full outage.
 
-Measure time to first byte as well as total time. For a non-streaming request with a tiny output the two are close. For streaming apps, time to first token is what users feel. A probe with `"stream": true` and a time-to-first-byte limit approximates it, but it cannot see a stream that stalls halfway through a long answer. That needs measurement in your own app.
+Measure time to first byte as well as total time. For a non-streaming request with a tiny output the two are close. For streaming apps, [time to first token](/blog/time-to-first-token/) is what users feel. A probe with `"stream": true` and a time-to-first-byte limit approximates it, but it cannot see a stream that stalls halfway through a long answer. That needs measurement in your own app.
 
 The tiny probe also measures the best case. Long prompts, long context, and long outputs take longer, so your app's real latency sits above the probe. Compare like with like: the probe against its own history, not against your production p95.
 
