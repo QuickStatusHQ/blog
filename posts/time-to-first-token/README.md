@@ -15,8 +15,8 @@ next:
     when: "I need to know when the AI API is down"
   - slug: tts-api-latency-monitoring
     when: "It is a voice API that is slow"
-  - slug: one-failed-check-is-noise
-    when: "My slow alert fires on every blip"
+  - slug: ollama-vs-llama-cpp
+    when: "I am choosing what to run the model with"
 date: "2026-12-23"
 validated: "2026-12-23"
 # Target keyword: ttft (secondary: time to first token, ttft meaning, tokens per second).
