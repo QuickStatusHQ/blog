@@ -15,8 +15,8 @@ next:
     when: "nginx says 502 instead"
   - slug: site-cant-provide-a-secure-connection
     when: "It connects, then Chrome says not secure"
-  - slug: ssl-handshake-failed
-    when: "It connects, then TLS fails"
+  - slug: connection-reset-by-peer
+    when: "It connects, then the connection is reset"
 date: "2026-12-20"
 validated: "2026-12-20"
 # Target keyword: err connection refused (secondary: connection refused, connection refused: connect, ssh connection refused, ssh connection refused port 22).

@@ -13,8 +13,8 @@ cover:
 next:
   - slug: 504-gateway-timeout
     when: "The log says timed out"
-  - slug: only-some-pages-return-502
-    when: "Only one path returns 502"
+  - slug: connection-reset-by-peer
+    when: "The log says connection reset by peer"
   - slug: 503-service-unavailable
     when: "It says 503, not 502"
 date: "2026-12-18"
