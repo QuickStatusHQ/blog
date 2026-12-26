@@ -15,6 +15,8 @@ next:
     when: "The first token takes too long"
   - slug: ai-api-uptime-monitoring
     when: "I also call hosted AI APIs"
+  - slug: lm-studio-vs-ollama
+    when: "I would rather have an app"
 date: "2026-12-24"
 validated: "2026-12-24"
 # Target keyword: ollama vs llama cpp (secondary: llama.cpp vs ollama, ollama vs llama.cpp performance).
