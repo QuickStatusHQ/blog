@@ -1,7 +1,7 @@
 ---
 title: "LM Studio vs Ollama: a desktop app or a small service"
 seo_title: "LM Studio vs Ollama: which to run, and what differs"
-description: "Pick LM Studio for a desktop app, Ollama for a small service. One request at a time, speed was within 5%. Unloading, tool calls and health URLs differed."
+description: "Pick LM Studio if you want a desktop app, and Ollama if other programs call the model. Speed won't decide it: one request at a time, they were within 5%."
 section: Monitoring
 cover:
   label: "local AI"

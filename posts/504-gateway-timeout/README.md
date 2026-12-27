@@ -1,7 +1,7 @@
 ---
 title: "504 Gateway Timeout: which timer ran out"
 seo_title: "504 Gateway Timeout: what it means and how to fix it"
-description: "A 504 means a proxy waited for your app and gave up. Which timer fired, connect or read, and Envoy's 'upstream request timeout', tested with exact log lines."
+description: "A 504 means a proxy waited for your app and gave up. One line in the log tells you whether it ran out of time connecting or waiting for the reply."
 section: Troubleshooting
 cover:
   label: "504"

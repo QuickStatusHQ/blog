@@ -1,7 +1,7 @@
 ---
 title: "Connection reset by peer: find out which side hung up"
 seo_title: "Connection reset by peer: what it means and how to fix it"
-description: "Connection reset by peer means a reset packet cut an open connection. We caused resets on purpose and recorded what curl, Python, Node, nginx and ssh print."
+description: "Connection reset by peer means something cut an open connection. It could be the server, the client or a firewall, so find out which before you change anything."
 section: Troubleshooting
 cover:
   label: "RST"

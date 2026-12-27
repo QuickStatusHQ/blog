@@ -1,6 +1,6 @@
 ---
 title: When 403 means up
-description: A WAF 403 is not an outage. A 200 with an error payload is. Scan HTTP status codes for website and API checks, and what to set as expected.
+description: "A 403 can mean your site is up and its firewall turned the check away. Here's which status codes count as up for a website, and which for an API."
 section: Alerting
 cover:
   label: "403"

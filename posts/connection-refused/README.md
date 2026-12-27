@@ -1,7 +1,7 @@
 ---
 title: "Connection refused: the port said no, right away"
 seo_title: "ERR_CONNECTION_REFUSED: what it means and how to fix it"
-description: "Connection refused means the connect attempt got an instant no. We broke a server one way at a time and logged what browsers, curl, Node and ssh print."
+description: "Connection refused means you got an answer right away, and it was no. Check which address you really reached, then whether anything is listening on that port."
 section: Troubleshooting
 cover:
   label: "refused"

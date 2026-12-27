@@ -1,6 +1,6 @@
 ---
 title: "TTS latency monitoring: slow or down?"
-description: "Your text-to-speech API can be up and still too slow for a voice agent. How to watch TTS uptime and latency from outside, and what to alert on."
+description: "Your text-to-speech API can be up and still too slow for a voice agent. Here's how to tell slow from down, and what to alert on."
 section: Monitoring
 cover:
   label: "TTS ms"

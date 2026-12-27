@@ -1,7 +1,7 @@
 ---
 title: "MCP vs API: one sits in front of the other"
 seo_title: "MCP vs API: the difference, and when to use each"
-description: "An API is what programs call. An MCP server can sit in front of it so AI agents can use it. We made one call both ways, then broke the API."
+description: "Do you need an MCP server, or is your API enough? We put one in front of a small API, compared the two, then broke the API to see what an agent would say."
 section: Monitoring
 cover:
   label: "MCP"

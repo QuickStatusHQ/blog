@@ -1,7 +1,7 @@
 ---
 title: "502 Bad Gateway: the proxy's error log names the cause"
 seo_title: "502 Bad Gateway: what it means and how to fix it"
-description: "A 502 means the proxy reached your app and got nothing usable back. We broke an upstream 8 ways behind nginx and recorded the log line each one leaves."
+description: "With a 502, the proxy is usually fine and the app behind it isn't. Look for the upstream line in nginx's error log, because it names the cause."
 section: Troubleshooting
 cover:
   label: "502"

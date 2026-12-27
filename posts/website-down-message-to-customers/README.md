@@ -1,7 +1,7 @@
 ---
 title: "Website down message to customers: what to send, and where"
 seo_title: "Website down message to customers: 6 templates"
-description: "Copy-ready messages for a site banner, status page, social post, email, support reply, and the all-clear. What each must say, and where to post it."
+description: "Your site is down and customers are asking why. Copy a message for your status page, social accounts, email or support replies, and fill in the details."
 section: Incidents
 cover:
   label: "We know"

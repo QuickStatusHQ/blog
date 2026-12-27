@@ -1,7 +1,7 @@
 ---
 title: "AI API uptime monitoring: what to probe and when to alert"
 seo_title: "AI API uptime monitoring: what to probe"
-description: "How to monitor OpenAI, Anthropic, Gemini, and other AI APIs from outside: the request to send, the status codes that matter, latency limits, and probe costs."
+description: "A provider's status page tells you what it admits. A check of your own tells you whether your app can call OpenAI, Anthropic or Gemini right now."
 section: Monitoring
 cover:
   label: "AI API"

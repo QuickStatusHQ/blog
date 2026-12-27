@@ -1,6 +1,6 @@
 ---
 title: Too many redirects
-description: "Print the redirect chain and stop when a URL repeats. One hop from HTTP to HTTPS is normal. A loop never returns a status code."
+description: "Too many redirects usually means two rules are sending the visitor back and forth. Print the chain with curl and look for the first URL that appears twice."
 section: Troubleshooting
 cover:
   label: "301 ↻"

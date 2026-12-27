@@ -1,6 +1,6 @@
 ---
 title: "AI agent uptime monitoring from outside"
-description: "An agent fails when its model API, MCP servers, or sandbox provider fails. Which endpoints to check from outside, how to check an MCP server, and what to skip."
+description: "Your AI agent stops working when its model API, an MCP server or its sandbox provider does. Check each one from outside, with a small real request."
 section: Monitoring
 cover:
   label: "Agents"

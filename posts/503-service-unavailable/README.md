@@ -1,7 +1,7 @@
 ---
 title: "503 Service Temporarily Unavailable: which server said no"
 seo_title: "503 Service Unavailable: what it means and how to fix it"
-description: "A 503 means a server chose not to handle the request right now. We made nginx, Apache, HAProxy and Envoy return 503 and recorded what each one sends."
+description: "A 503 means a server turned your request down for now. The wording of the page is your first clue to which one: nginx, Apache, HAProxy, Envoy or your own app."
 section: Troubleshooting
 cover:
   label: "503"

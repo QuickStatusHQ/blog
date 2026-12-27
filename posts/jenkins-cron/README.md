@@ -1,7 +1,7 @@
 ---
 title: "Cron jobs in Jenkins: use H/5, not */5"
 seo_title: "Cron job in Jenkins: syntax, H, and examples"
-description: "Jenkins schedules builds with a 5-field cron line. What H does, the warnings and errors it shows, and why a restart silently skips runs. Tested on 2.541."
+description: "Use H/5 instead of */5 in Jenkins, so your jobs don't all start at the same minute. Also worth knowing: runs that fall during a restart are skipped silently."
 section: Monitoring
 cover:
   label: "H/5"

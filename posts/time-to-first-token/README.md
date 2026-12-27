@@ -1,7 +1,7 @@
 ---
 title: "TTFT: time the first token, not the first byte"
 seo_title: "TTFT (time to first token): how to measure it"
-description: "TTFT is the wait from sending a prompt to the first token of the answer. A short script to measure it, and what slowed it from 43 ms to seconds in our tests."
+description: "TTFT is how long an LLM takes to start answering. Measure yours with a short script, and see what pushed ours from 43 ms to several seconds."
 section: Monitoring
 cover:
   label: "TTFT"

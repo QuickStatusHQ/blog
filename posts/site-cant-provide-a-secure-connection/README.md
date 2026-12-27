@@ -1,7 +1,7 @@
 ---
 title: "Can't provide a secure connection? Read the next line"
 seo_title: "This site can't provide a secure connection: how to fix it"
-description: "Chrome shows it when HTTPS setup fails, and the line under it says where to look. We broke HTTPS 18 ways and recorded what Chromium and Firefox showed."
+description: "Chrome shows this when it can't set up HTTPS with a site. The line under the heading tells you whether to check the port or the TLS versions and ciphers."
 section: Troubleshooting
 cover:
   label: "ERR_SSL"

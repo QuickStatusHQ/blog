@@ -1,7 +1,7 @@
 ---
 title: "Cron job not running? The log can look fine"
 seo_title: "Cron job not running: 10 causes, tested"
-description: "Check whether cron tried to start the command, then what the command did. We broke cron 10 ways on Debian and Ubuntu and recorded what the log shows."
+description: "First find out whether cron tried to start your job, then look at the command. Six of the jobs we broke left the same kind of log line as a healthy one."
 section: Troubleshooting
 cover:
   label: "cron"

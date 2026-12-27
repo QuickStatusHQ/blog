@@ -1,7 +1,7 @@
 ---
 title: "SSL handshake failed: the alert name says why"
 seo_title: "SSL handshake failed: causes and the exact errors"
-description: "Run one openssl command and read the alert: protocol version, handshake failure, unrecognized name. We broke TLS 10 ways and recorded curl, openssl and Python."
+description: "When an SSL handshake fails, the error usually names the reason. One openssl command will show it to you, and point to the side that needs fixing."
 section: Troubleshooting
 cover:
   label: "TLS"

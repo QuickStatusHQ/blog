@@ -1,6 +1,6 @@
 ---
 title: Only some pages return 502
-description: "Homepage is 200 but one path returns 502? Curl both and read the status lines: the proxy answered, and that path's upstream did not."
+description: "Your homepage loads but one path returns a 502. The proxy is working and the app behind that path isn't, so restarting the proxy or changing DNS won't fix it."
 section: Troubleshooting
 cover:
   label: "502"

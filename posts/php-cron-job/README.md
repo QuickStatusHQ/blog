@@ -1,7 +1,7 @@
 ---
 title: "Cron job in PHP: what changes when cron runs your script"
 seo_title: "Cron job in PHP: run a script on a schedule"
-description: "Call PHP by its full path, build paths from __DIR__, and lock long jobs. We ran PHP 8.2 and 8.3 under cron and recorded each thing that broke."
+description: "A PHP script that works in your terminal can still fail under cron. Check the path to PHP, the folder it runs in, its environment and runs that overlap."
 section: Troubleshooting
 cover:
   label: "PHP"
