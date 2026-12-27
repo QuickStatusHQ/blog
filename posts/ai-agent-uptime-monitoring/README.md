@@ -15,6 +15,8 @@ next:
     when: "I need the exact request for a model API"
   - slug: add-the-check-with-the-endpoint
     when: "I want my agent to add the checks"
+  - slug: mcp-vs-api
+    when: "MCP server or plain API for my agent?"
 date: "2026-11-03"
 updated: "2026-12-16"
 validated: "2026-11-12"

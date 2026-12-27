@@ -16,6 +16,8 @@ next:
     when: "What else does my agent depend on?"
   - slug: when-403-means-up
     when: "An error code that does not mean down"
+  - slug: mcp-vs-api
+    when: "Do I need an MCP server, or just the API?"
 date: "2026-12-17"
 validated: "2026-12-17"
 # Target keyword: how to test mcp server (secondary: test remote mcp server, mcp server health check, mcp server 405).
