@@ -174,7 +174,7 @@ A log line that ends in `Maxstartups` means too many logins were in progress at 
 
 ## 7. Retry only what is safe to repeat
 
-A reset does not tell you whether the server did the work. In our first test the server had read the whole request before it reset the connection. Retrying a GET is fine. Retry a payment or an order only if the server can recognise the repeat, for example by an idempotency key.
+A reset does not tell you whether the server did the work. In our first test the server had read the whole request before it reset the connection. Retrying a GET is fine. Retry a payment or an order only if the server can recognise the repeat, for example by [an idempotency key](/blog/idempotency-key/).
 
 A reset packet carries an address, and that address can be borrowed. Capture the same connection on both ends before you decide which side to fix.
 

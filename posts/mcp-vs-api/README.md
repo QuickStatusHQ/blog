@@ -15,8 +15,8 @@ next:
     when: "Does my MCP server work at all?"
   - slug: ai-agent-uptime-monitoring
     when: "What else does my agent depend on?"
-  - slug: a-200-that-is-still-down
-    when: "It returns 200 and is still broken"
+  - slug: idempotency-key
+    when: "My agent's tool places orders"
 date: "2026-12-27"
 validated: "2026-12-27"
 # Target keyword: mcp vs api (secondary: api vs mcp, mcp server vs api).
