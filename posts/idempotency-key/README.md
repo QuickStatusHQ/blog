@@ -13,8 +13,8 @@ cover:
 next:
   - slug: mcp-vs-api
     when: "Does my agent need an MCP server?"
-  - slug: how-to-test-an-mcp-server
-    when: "Does my MCP server work at all?"
+  - slug: mcp-elicitation
+    when: "Can a person approve the order first?"
   - slug: 504-gateway-timeout
     when: "Why do the replies time out?"
 date: "2026-12-28"
