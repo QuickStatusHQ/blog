@@ -15,8 +15,8 @@ next:
     when: "Does my agent need an MCP server?"
   - slug: mcp-elicitation
     when: "Can a person approve the order first?"
-  - slug: 504-gateway-timeout
-    when: "Why do the replies time out?"
+  - slug: mcp-code-mode
+    when: "My agent places many orders in one script"
 date: "2026-12-28"
 validated: "2026-12-28"
 # Target keyword: idempotency key (secondary: idempotency key header, what is an idempotency key).

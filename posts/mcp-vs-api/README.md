@@ -11,8 +11,8 @@ cover:
       - { text: "MCP", state: ok }
       - { text: "API", state: fail }
 next:
-  - slug: how-to-test-an-mcp-server
-    when: "Does my MCP server work at all?"
+  - slug: mcp-code-mode
+    when: "My agent has too many tools"
   - slug: ai-agent-uptime-monitoring
     when: "What else does my agent depend on?"
   - slug: idempotency-key
