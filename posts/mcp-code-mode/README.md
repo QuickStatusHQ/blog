@@ -15,8 +15,8 @@ next:
     when: "The reply was lost. Is the order saved?"
   - slug: mcp-elicitation
     when: "A person must approve the action"
-  - slug: mcp-vs-api
-    when: "Does my agent need an MCP server?"
+  - slug: microvm-vs-container
+    when: "Where should the agent's code run?"
 date: "2026-12-30"
 validated: "2026-12-30"
 # Target keyword: mcp code mode (secondary: code mode mcp).

@@ -39,7 +39,7 @@ Write down every network call a run makes before it can do useful work. For most
 
 1. **The model API.** OpenAI, Anthropic, or your own inference server.
 2. **Remote MCP servers** the agent uses as tools, whether yours or a third party's.
-3. **The sandbox provider's API**, which creates the container or microVM the agent runs code in.
+3. **The sandbox provider's API**, which creates the [container or microVM](/blog/microvm-vs-container/) the agent runs code in.
 4. **Your own agent API**, the endpoint your app or customers call to start a run.
 5. **Callbacks and webhooks** that receive results when a run finishes.
 
